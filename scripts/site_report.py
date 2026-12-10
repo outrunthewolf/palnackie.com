@@ -133,7 +133,7 @@ def gsc_section(days, long_days):
 
     # Low-traffic site: a longer window is steadier than week-to-week noise.
     table(f"Totals: last {long_days} days vs previous {long_days} (long view)", win + f"""
-      SELECT IF(data_date >= cur_start, 'current', 'previous') AS window,
+      SELECT IF(data_date >= cur_start, 'current', 'previous') AS period,
              COUNT(DISTINCT data_date) days, SUM(clicks) clicks, SUM(impressions) impressions,
              ROUND(SAFE_DIVIDE(SUM(clicks), SUM(impressions)) * 100, 2) ctr_pct,
              ROUND(SUM(sum_position) / SUM(impressions) + 1, 1) position
@@ -219,13 +219,25 @@ def goatcounter_section(days, long_days):
                  "prev_visitors": p.get(k, ("", 0))[1]}
                 for k, v in sorted(c.items(), key=lambda kv: -kv[1][1])[:40]]
 
+    def total(a, b):
+        # /stats/total has returned 404 for this site; fall back to summing
+        # per-page visitors (overcounts people who view several pages).
+        try:
+            return gc_get("/stats/total", rng(a, b)).get("total"), "site total"
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise
+            data = gc_get("/stats/hits", {**rng(a, b), "limit": 100})
+            return (sum(h.get("count", 0) for h in data.get("hits", [])),
+                    "sum of page visitors (approx.)")
+
     def totals():
         rows = []
         for n in (days, long_days):
             c, p = win(n)
-            rows.append({"window": f"last {n} days",
-                         "visitors": gc_get("/stats/total", rng(*c)).get("total"),
-                         "prev_visitors": gc_get("/stats/total", rng(*p)).get("total")})
+            (cv, how), (pv, _) = total(*c), total(*p)
+            rows.append({"window": f"last {n} days", "visitors": cv,
+                         "prev_visitors": pv, "measure": how})
         md_table("Totals", rows)
 
     def pages():
