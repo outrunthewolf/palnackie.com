@@ -20,6 +20,15 @@ Format: `- [ ] item` — when done, change to `- [x] item (YYYY-MM-DD, PR #n)`. 
 
 - [ ] **External link check (retry).** 2026-11-27 attempt failed: the agent sandbox's proxy blocks almost all external hosts, so no link could be verified. Needs a run with a wider network allowlist, or Chris can check by hand.
 
+## Confirmed by Chris
+
+Facts the owner has checked. Treat these as current; don't ask about them again unless something on the site contradicts them.
+
+- **Glenisle Inn hours** (2026-12-10): the page data in `_data/pages/glenisle_inn.yml` is correct (Wed–Sun, closed Mon & Tue).
+- **The Port** (2026-12-10): the south quay wall that collapsed in 2023 has been rebuilt.
+- **Buittle Quest trustees** (2026-12-10): the names in `_data/pages/buittle_quest.yml` are current.
+- **Community Council** (2026-12-10): minutes are still available in the village shop, and the meeting information on the page is correct.
+
 ## Needs the owner
 
 - [ ] **Recover palnackie.scot.** The old Drupal site's domain now shows a "Site under maintenance" holding page. Get it transferred to a community-held account and forward it (domain-level 301) to palnackie.com.
