@@ -113,19 +113,19 @@ sections:
           label: "dumfriesandgalloway.gov.uk"
       - service: "Emergency school closures"
         notes_link:
-          url: "https://info.dumgal.gov.uk/esc/home"
-          label: "info.dumgal.gov.uk/esc"
+          url: "https://www.dumfriesandgalloway.gov.uk/schools-learning/schools/emergency-school-closures"
+          label: "dumfriesandgalloway.gov.uk"
       - service: "Public transport"
         notes_link:
           url: "http://www.travelinescotland.com"
           label: "travelinescotland.com"
       - service: "Motorways & trunk roads"
         notes_link:
-          url: "http://trafficscotland.org/"
-          label: "trafficscotland.org"
+          url: "https://www.traffic.gov.scot/"
+          label: "traffic.gov.scot"
       - service: "Rail disruption"
         notes_link:
-          url: "https://www.nationalrail.co.uk/service_disruptions/indicator.aspx"
+          url: "https://www.nationalrail.co.uk/disruptions/"
           label: "National Rail"
       - service: "BBC News"
         notes_link:
