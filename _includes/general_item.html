@@ -12,7 +12,7 @@
 
   {% if d.opening_hours %}
   <div class="hours-block">
-    <h4>Opening Hours</h4>
+    <h2>Opening Hours</h2>
     {% if d.opening_hours.days %}
       {% for slot in d.opening_hours.days %}
       <div class="hours-row{% if slot.closed %} is-closed{% endif %}">
@@ -36,7 +36,7 @@
 
   {% if d.contact %}
   <div class="contact-block">
-    <h4>Contact</h4>
+    <h2>Contact</h2>
     {% if d.contact.address %}
     <div class="contact-row">
       <i class="contact-icon">&#x1F4CD;</i>
